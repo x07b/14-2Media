@@ -27,12 +27,12 @@ export default function AdminLayout({ children, activeTab, onTabChange, onLogout
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-2"
               >
-                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                  <span className="text-xs font-bold text-black">14-2</span>
-                </div>
-                <h1 className="text-xl font-bold">Media</h1>
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F2f5d317238cc4637b792f179a8d9746b%2F3a6256f92f9748b19dad80223ee8a07d?format=webp&width=200&height=300"
+                  alt="14-2 Media"
+                  className="h-12 object-contain"
+                />
               </motion.div>
             )}
           </AnimatePresence>
