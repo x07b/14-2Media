@@ -64,12 +64,12 @@ export default function FeaturedWork() {
 
   return (
     <section id="work" className="section-padding canvas" ref={ref}>
-      <div className="container-wide">
+      <div className="container-wide max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8 }}
-          className="mb-20 text-center max-w-3xl mx-auto"
+          className="mb-16 text-center max-w-3xl mx-auto"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             Featured Work
@@ -84,7 +84,7 @@ export default function FeaturedWork() {
           variants={containerVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-max"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-max"
         >
           {works.map((work, index) => {
             let colSpan = 'col-span-1'
@@ -108,18 +108,18 @@ export default function FeaturedWork() {
                 variants={itemVariants}
                 className={`group cursor-pointer ${colSpan}`}
               >
-                <div className={`relative overflow-hidden rounded-2xl bg-gray-200 ${aspectClass} shadow-lg group-hover:shadow-2xl group-hover:-translate-y-2 transition-all duration-300`}>
+                <div className={`relative overflow-hidden rounded-2xl bg-gray-200 ${aspectClass} shadow-lg group-hover:shadow-2xl group-hover:-translate-y-3 transition-all duration-300`}>
                   <img
                     src={work.image}
                     alt={work.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="mt-4">
+                <div className={`${work.size === 'large' ? 'mt-6' : 'mt-4'}`}>
                   <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 font-medium">
                     {work.category}
                   </p>
-                  <h3 className="text-lg font-bold group-hover:text-gray-600 transition-colors">
+                  <h3 className={`${work.size === 'large' ? 'text-2xl' : 'text-lg'} font-bold group-hover:text-gray-600 transition-colors`}>
                     {work.title}
                   </h3>
                 </div>
