@@ -63,12 +63,12 @@ export default function Services() {
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8 }}
-          className="mb-16"
+          className="mb-20 text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             Our Services
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl">
+          <p className="text-base md:text-lg text-gray-600">
             A complete suite of creative solutions tailored to amplify your brand.
           </p>
         </motion.div>

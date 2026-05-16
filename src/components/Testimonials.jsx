@@ -51,12 +51,12 @@ export default function Testimonials() {
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8 }}
-          className="mb-16"
+          className="mb-20 text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             What Our Clients Say
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl">
+          <p className="text-base md:text-lg text-gray-600">
             Real feedback from brands we've had the pleasure of working with.
           </p>
         </motion.div>

@@ -7,35 +7,36 @@ export default function Hero() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
+        staggerChildren: 0.12,
+        delayChildren: 0.1,
       },
     },
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: [0.23, 1, 0.82, 1] },
+      transition: { duration: 0.7, ease: [0.23, 1, 0.82, 1] },
     },
   }
 
   const floatingVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, scale: 0.9, y: 20 },
     visible: {
       opacity: 1,
       scale: 1,
-      transition: { duration: 1, ease: 'easeOut' },
+      y: 0,
+      transition: { duration: 0.9, ease: 'easeOut' },
     },
   }
 
   const floatingAnimation = (delay) => ({
     animate: {
-      y: [0, -20, 0],
+      y: [0, -15, 0],
       transition: {
-        duration: 4,
+        duration: 3.5,
         delay,
         repeat: Infinity,
         ease: 'easeInOut',
@@ -44,71 +45,90 @@ export default function Hero() {
   })
 
   return (
-    <section className="canvas relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+    <section className="canvas relative pt-24 pb-32 lg:pt-40 lg:pb-48 overflow-hidden">
       <div className="container-wide">
-        <div className="relative">
-          {/* Floating cards background */}
-          <div className="absolute inset-0 flex items-center justify-center gap-8 -z-10 hidden lg:flex">
-            <motion.div
-              variants={floatingVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ delay: 0.3 }}
-              {...floatingAnimation(0)}
-              className="floating-card w-40 h-56 bg-gradient-to-br from-teal-400 to-teal-500 opacity-20"
-            />
-            <motion.div
-              variants={floatingVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ delay: 0.5 }}
-              {...floatingAnimation(0.2)}
-              className="floating-card w-48 h-64 bg-gradient-to-br from-emerald-400 to-emerald-500 opacity-15"
-            />
-            <motion.div
-              variants={floatingVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ delay: 0.7 }}
-              {...floatingAnimation(0.4)}
-              className="floating-card w-40 h-56 bg-gradient-to-br from-cyan-400 to-cyan-500 opacity-20"
-            />
-          </div>
-
-          {/* Content */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-col items-center"
+        >
+          {/* Badge */}
           <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="max-w-4xl mx-auto text-center relative z-10"
+            variants={itemVariants}
+            className="mb-8 inline-flex items-center gap-2 px-4 py-2 bg-yellow-300 rounded-full"
           >
-            <motion.h1
-              variants={itemVariants}
-              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-6"
-            >
-              Creative production<br />for brands that move.
-            </motion.h1>
-
-            <motion.p
-              variants={itemVariants}
-              className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-12"
-            >
-              14-2 Media crafts cinematic content, visual campaigns, and digital stories with precision and impact.
-            </motion.p>
-
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 justify-center"
-            >
-              <a href="#work" className="btn-primary">
-                View Works
-              </a>
-              <a href={`mailto:${config.contactEmail}`} className="btn-secondary">
-                Start a Project
-              </a>
-            </motion.div>
+            <span className="w-2 h-2 bg-black rounded-full"></span>
+            <span className="text-sm font-semibold text-black">Launch</span>
           </motion.div>
-        </div>
+
+          {/* Headline */}
+          <motion.h1
+            variants={itemVariants}
+            className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-6 text-center max-w-4xl"
+          >
+            Creative production<br />for brands that <span className="text-gray-400">move.</span>
+          </motion.h1>
+
+          {/* Subheadline */}
+          <motion.p
+            variants={itemVariants}
+            className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto mb-16 text-center leading-relaxed"
+          >
+            14-2 Media crafts cinematic content, visual campaigns, and digital stories with precision and impact.
+          </motion.p>
+
+          {/* Central visual with floating cards */}
+          <motion.div
+            variants={itemVariants}
+            className="relative w-full max-w-4xl mx-auto mb-20 h-80"
+          >
+            {/* Central focal point (placeholder for image) */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-56 h-64 bg-gradient-to-br from-gray-200 to-gray-300 rounded-3xl shadow-2xl flex items-center justify-center text-gray-500">
+                <span className="text-center">
+                  <div className="text-4xl mb-2">🎬</div>
+                  <p className="text-sm">Featured Work</p>
+                </span>
+              </div>
+            </div>
+
+            {/* Floating cards around center */}
+            <motion.div
+              variants={floatingVariants}
+              animate="visible"
+              {...floatingAnimation(0)}
+              className="absolute left-0 top-8 w-32 h-40 bg-white rounded-2xl shadow-lg border border-gray-200"
+            />
+            <motion.div
+              variants={floatingVariants}
+              animate="visible"
+              transition={{ delay: 0.2 }}
+              {...floatingAnimation(0.3)}
+              className="absolute right-0 bottom-12 w-36 h-44 bg-white rounded-2xl shadow-lg border border-gray-200"
+            />
+            <motion.div
+              variants={floatingVariants}
+              animate="visible"
+              transition={{ delay: 0.4 }}
+              {...floatingAnimation(0.6)}
+              className="absolute -left-8 bottom-4 w-28 h-32 bg-white rounded-2xl shadow-lg border border-gray-200"
+            />
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <a href="#work" className="btn-primary">
+              View Works
+            </a>
+            <a href={`mailto:${config.contactEmail}`} className="btn-secondary">
+              Start a Project
+            </a>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )
