@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { config } from '../config/env'
+
+export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const navLinks = [
+    { name: 'Work', href: '#work' },
+    { name: 'Services', href: '#services' },
+    { name: 'Process', href: '#process' },
+    { name: 'About', href: '#about' },
+    { name: 'Testimonials', href: '#testimonials' },
+  ]
+
+  return (
+    <header className="fixed w-full bg-white z-50 border-b border-gray-100">
+      <div className="container-wide">
+        <div className="flex items-center justify-between h-20">
+          <Link to="/" className="text-xl font-bold tracking-tight">
+            {config.siteName}
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-12">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-sm font-medium hover:text-gray-600 transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-4">
+            <a href={`mailto:${config.contactEmail}`} className="btn-secondary text-sm">
+              Contact Us
+            </a>
+          </div>
+
+          <button
+            className="md:hidden"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden border-t border-gray-100 py-4"
+          >
+            <nav className="flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-medium hover:text-gray-600 transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.name}
+                </a>
+              ))}
+              <a href={`mailto:${config.contactEmail}`} className="btn-secondary text-sm w-full text-center">
+                Contact Us
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </div>
+    </header>
+  )
+}
