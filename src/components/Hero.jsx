@@ -83,14 +83,13 @@ export default function Hero() {
             variants={itemVariants}
             className="relative w-full max-w-4xl mx-auto mb-20 h-80"
           >
-            {/* Central focal point (placeholder for image) */}
+            {/* Central focal point (featured image) */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-56 h-64 bg-gradient-to-br from-gray-200 to-gray-300 rounded-3xl shadow-2xl flex items-center justify-center text-gray-500">
-                <span className="text-center">
-                  <div className="text-4xl mb-2">🎬</div>
-                  <p className="text-sm">Featured Work</p>
-                </span>
-              </div>
+              <img
+                src="https://images.unsplash.com/photo-1533228100845-08145b01de14?w=500&h=600&fit=crop"
+                alt="Featured Work"
+                className="w-56 h-64 rounded-3xl shadow-2xl object-cover"
+              />
             </div>
 
             {/* Floating cards around center */}
@@ -98,22 +97,40 @@ export default function Hero() {
               variants={floatingVariants}
               animate="visible"
               {...floatingAnimation(0)}
-              className="absolute left-0 top-8 w-32 h-40 bg-white rounded-2xl shadow-lg border border-gray-200"
-            />
+              className="absolute left-0 top-8 w-32 h-40 rounded-2xl shadow-lg overflow-hidden border border-gray-200"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&h=250&fit=crop"
+                alt="Portfolio"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
             <motion.div
               variants={floatingVariants}
               animate="visible"
               transition={{ delay: 0.2 }}
               {...floatingAnimation(0.3)}
-              className="absolute right-0 bottom-12 w-36 h-44 bg-white rounded-2xl shadow-lg border border-gray-200"
-            />
+              className="absolute right-0 bottom-12 w-36 h-44 rounded-2xl shadow-lg overflow-hidden border border-gray-200"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=200&h=250&fit=crop"
+                alt="Portfolio"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
             <motion.div
               variants={floatingVariants}
               animate="visible"
               transition={{ delay: 0.4 }}
               {...floatingAnimation(0.6)}
-              className="absolute -left-8 bottom-4 w-28 h-32 bg-white rounded-2xl shadow-lg border border-gray-200"
-            />
+              className="absolute -left-8 bottom-4 w-28 h-32 rounded-2xl shadow-lg overflow-hidden border border-gray-200"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1559028615-cd4628902d4a?w=200&h=250&fit=crop"
+                alt="Portfolio"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
           </motion.div>
 
           {/* CTA Buttons */}
