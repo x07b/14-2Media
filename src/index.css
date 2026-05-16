@@ -8,7 +8,11 @@
   }
 
   body {
-    @apply bg-white text-black font-sans;
+    @apply bg-gray-950 text-black font-sans;
+  }
+
+  main {
+    @apply bg-gray-950;
   }
 }
 
@@ -18,18 +22,30 @@
   }
 
   .btn-primary {
-    @apply px-8 py-3 bg-black text-white font-medium rounded-lg hover:bg-gray-800 transition-colors duration-300;
+    @apply px-8 py-3 bg-black text-white font-medium rounded-lg hover:bg-gray-800 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
   }
 
   .btn-secondary {
-    @apply px-8 py-3 border-2 border-black text-black font-medium rounded-lg hover:bg-black hover:text-white transition-colors duration-300;
+    @apply px-8 py-3 border-2 border-black text-black font-medium rounded-lg hover:bg-black hover:text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
   }
 
   .section-padding {
-    @apply py-20 lg:py-32;
+    @apply py-24 lg:py-40;
   }
 
   .text-gradient {
     @apply bg-gradient-to-r from-black to-gray-700 bg-clip-text text-transparent;
+  }
+
+  .canvas {
+    @apply bg-white text-black;
+  }
+
+  .canvas.bg-black {
+    @apply bg-black text-white;
+  }
+
+  .floating-card {
+    @apply rounded-3xl shadow-2xl;
   }
 }

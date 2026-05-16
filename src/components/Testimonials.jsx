@@ -45,7 +45,7 @@ export default function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="section-padding bg-gray-50" ref={ref}>
+    <section id="testimonials" className="section-padding canvas" ref={ref}>
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -71,17 +71,17 @@ export default function Testimonials() {
             <motion.div
               key={testimonial.author}
               variants={itemVariants}
-              className="p-8 bg-white rounded-lg border border-gray-200"
+              className="p-8 bg-white rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300"
             >
               <div className="flex items-center gap-1 mb-6">
                 {[...Array(5)].map((_, i) => (
                   <span key={i} className="text-lg">⭐</span>
                 ))}
               </div>
-              <blockquote className="text-lg font-medium mb-6 leading-relaxed text-gray-900">
+              <blockquote className="text-base font-medium mb-6 leading-relaxed text-gray-900">
                 "{testimonial.quote}"
               </blockquote>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 <img
                   src={testimonial.image}
                   alt={testimonial.author}

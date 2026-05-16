@@ -57,7 +57,7 @@ export default function CreativeProcess() {
   }
 
   return (
-    <section id="process" className="section-padding bg-white" ref={ref}>
+    <section id="process" className="section-padding canvas" ref={ref}>
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

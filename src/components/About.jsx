@@ -31,7 +31,7 @@ export default function About() {
   }
 
   return (
-    <section id="about" className="section-padding bg-white" ref={ref}>
+    <section id="about" className="section-padding canvas" ref={ref}>
       <div className="container-wide">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -60,10 +60,10 @@ export default function About() {
               <motion.div
                 key={stat.label}
                 variants={itemVariants}
-                className="p-8 bg-gray-50 rounded-lg border border-gray-200 text-center"
+                className="p-8 bg-white rounded-xl border border-gray-200 text-center hover:border-gray-300 hover:shadow-lg transition-all duration-300"
               >
                 <p className="text-4xl font-bold mb-2">{stat.number}</p>
-                <p className="text-gray-600 text-sm">{stat.label}</p>
+                <p className="text-gray-600 text-sm font-medium">{stat.label}</p>
               </motion.div>
             ))}
           </motion.div>

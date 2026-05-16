@@ -57,7 +57,7 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="section-padding bg-white" ref={ref}>
+    <section id="services" className="section-padding canvas" ref={ref}>
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -83,11 +83,11 @@ export default function Services() {
             <motion.div
               key={service.title}
               variants={itemVariants}
-              className="p-8 border border-gray-200 rounded-lg hover:border-black hover:shadow-lg transition-all duration-300"
+              className="p-8 border border-gray-200 rounded-xl hover:border-black hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
               <div className="text-4xl mb-4">{service.icon}</div>
               <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-              <p className="text-gray-600 leading-relaxed">{service.description}</p>
+              <p className="text-gray-600 leading-relaxed text-sm">{service.description}</p>
             </motion.div>
           ))}
         </motion.div>

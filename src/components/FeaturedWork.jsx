@@ -57,7 +57,7 @@ export default function FeaturedWork() {
   }
 
   return (
-    <section id="work" className="section-padding bg-gray-50" ref={ref}>
+    <section id="work" className="section-padding canvas" ref={ref}>
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -85,7 +85,7 @@ export default function FeaturedWork() {
               variants={itemVariants}
               className="group cursor-pointer"
             >
-              <div className="relative overflow-hidden rounded-lg mb-4 bg-gray-200 aspect-square">
+              <div className="relative overflow-hidden rounded-2xl mb-4 bg-gray-200 aspect-square shadow-lg group-hover:shadow-2xl group-hover:-translate-y-2 transition-all duration-300">
                 <img
                   src={work.image}
                   alt={work.title}
@@ -93,10 +93,10 @@ export default function FeaturedWork() {
                 />
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase tracking-wide mb-2">
+                <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 font-medium">
                   {work.category}
                 </p>
-                <h3 className="text-xl font-bold group-hover:text-gray-600 transition-colors">
+                <h3 className="text-lg font-bold group-hover:text-gray-600 transition-colors">
                   {work.title}
                 </h3>
               </div>
