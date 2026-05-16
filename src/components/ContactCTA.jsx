@@ -6,7 +6,7 @@ export default function ContactCTA() {
   const { ref, isVisible } = useIntersectionObserver()
 
   return (
-    <section className="section-padding bg-black text-white" ref={ref}>
+    <section className="section-padding canvas bg-black text-white" ref={ref}>
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -21,10 +21,10 @@ export default function ContactCTA() {
             Let's collaborate to bring your creative vision to life. Reach out and let's start a conversation about your next project.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={`mailto:${config.contactEmail}`} className="px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-300">
+            <a href={`mailto:${config.contactEmail}`} className="px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
               Get In Touch
             </a>
-            <a href={`tel:${config.phone}`} className="px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-black transition-colors duration-300">
+            <a href={`tel:${config.phone}`} className="px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-black transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
               Call Us
             </a>
           </div>

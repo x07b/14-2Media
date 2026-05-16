@@ -45,18 +45,18 @@ export default function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="section-padding bg-gray-50" ref={ref}>
+    <section id="testimonials" className="section-padding canvas" ref={ref}>
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8 }}
-          className="mb-16"
+          className="mb-20 text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             What Our Clients Say
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl">
+          <p className="text-base md:text-lg text-gray-600">
             Real feedback from brands we've had the pleasure of working with.
           </p>
         </motion.div>
@@ -71,17 +71,17 @@ export default function Testimonials() {
             <motion.div
               key={testimonial.author}
               variants={itemVariants}
-              className="p-8 bg-white rounded-lg border border-gray-200"
+              className="p-8 bg-white rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300"
             >
               <div className="flex items-center gap-1 mb-6">
                 {[...Array(5)].map((_, i) => (
                   <span key={i} className="text-lg">⭐</span>
                 ))}
               </div>
-              <blockquote className="text-lg font-medium mb-6 leading-relaxed text-gray-900">
+              <blockquote className="text-base font-medium mb-6 leading-relaxed text-gray-900">
                 "{testimonial.quote}"
               </blockquote>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 <img
                   src={testimonial.image}
                   alt={testimonial.author}
