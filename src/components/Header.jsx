@@ -15,7 +15,7 @@ export default function Header() {
   ]
 
   return (
-    <header className="fixed w-full bg-white/98 backdrop-blur z-50 border-b border-gray-100">
+    <header className="fixed w-full bg-white z-50 border-b border-gray-100">
       <div className="container-wide">
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="text-xl font-bold tracking-tight">

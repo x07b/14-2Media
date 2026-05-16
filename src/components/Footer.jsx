@@ -13,25 +13,26 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white border-t border-gray-800">
-      <div className="container-wide section-padding">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider mb-6">
+      <div className="container-wide py-12 lg:py-16">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8 pb-8 border-b border-gray-800">
+          {/* Brand */}
+          <div className="lg:col-span-2">
+            <Link to="/" className="text-lg font-bold mb-2 inline-block hover:text-gray-300 transition-colors">
               {config.siteName}
-            </h3>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Creative production and visual storytelling for brands that want to stand out.
-            </p>
+            </Link>
+            <p className="text-xs text-gray-500">Creative production for brands that move.</p>
           </div>
 
+          {/* Links */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider mb-6">Links</h4>
-            <ul className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Links</h4>
+            <ul className="space-y-2">
               {footerLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-gray-400 text-sm hover:text-white transition-colors"
+                    className="text-xs text-gray-400 hover:text-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -40,13 +41,14 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Contact */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider mb-6">Contact</h4>
-            <ul className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Contact</h4>
+            <ul className="space-y-2">
               <li>
                 <a
                   href={`mailto:${config.contactEmail}`}
-                  className="text-gray-400 text-sm hover:text-white transition-colors"
+                  className="text-xs text-gray-400 hover:text-white transition-colors break-all"
                 >
                   {config.contactEmail}
                 </a>
@@ -54,7 +56,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${config.phone}`}
-                  className="text-gray-400 text-sm hover:text-white transition-colors"
+                  className="text-xs text-gray-400 hover:text-white transition-colors"
                 >
                   {config.phone}
                 </a>
@@ -62,15 +64,16 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Social */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider mb-6">Follow</h4>
-            <ul className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Follow</h4>
+            <ul className="space-y-2">
               <li>
                 <a
                   href={config.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 text-sm hover:text-white transition-colors"
+                  className="text-xs text-gray-400 hover:text-white transition-colors"
                 >
                   Instagram
                 </a>
@@ -80,7 +83,7 @@ export default function Footer() {
                   href={config.behance}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 text-sm hover:text-white transition-colors"
+                  className="text-xs text-gray-400 hover:text-white transition-colors"
                 >
                   Behance
                 </a>
@@ -89,8 +92,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-8">
-          <p className="text-gray-500 text-sm text-center">
+        {/* Bottom */}
+        <div className="text-center">
+          <p className="text-xs text-gray-600">
             © {currentYear} {config.siteName}. All rights reserved.
           </p>
         </div>

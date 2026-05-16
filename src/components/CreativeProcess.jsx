@@ -74,16 +74,16 @@ export default function CreativeProcess() {
 
         {/* Timeline */}
         <div className="relative">
-          {/* Vertical line */}
+          {/* Vertical line - hidden on mobile, visible on md+ */}
           <motion.div
             initial={{ height: 0 }}
             animate={isVisible ? { height: '100%' } : { height: 0 }}
             transition={{ duration: 1.2, ease: 'easeOut' }}
-            className="absolute left-1/2 top-0 w-1 bg-gradient-to-b from-black to-gray-200 -translate-x-1/2"
+            className="hidden md:block absolute left-1/2 top-0 w-1 bg-gradient-to-b from-black to-gray-200 -translate-x-1/2"
           />
 
           {/* Steps */}
-          <div className="space-y-16">
+          <div className="space-y-8 md:space-y-16">
             {steps.map((step, index) => (
               <motion.div
                 key={step.number}
@@ -91,19 +91,17 @@ export default function CreativeProcess() {
                 initial="hidden"
                 animate={isVisible ? "visible" : "hidden"}
                 transition={{ delay: index * 0.1 }}
-                className={`flex gap-8 md:gap-12 ${index % 2 === 0 ? '' : 'flex-row-reverse'}`}
+                className={`flex flex-col md:flex-row gap-6 md:gap-8 md:gap-12 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
                 {/* Content */}
-                <div className="flex-1 pt-4">
+                <div className="flex-1 md:pt-4">
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                     transition={{ delay: index * 0.1 + 0.3 }}
-                    className={`p-6 rounded-2xl border border-gray-200 hover:border-black hover:shadow-lg transition-all duration-300 ${
-                      index % 2 === 0 ? 'text-right' : 'text-left'
-                    }`}
+                    className={`p-6 rounded-2xl border border-gray-200 hover:border-black hover:shadow-lg transition-all duration-300 text-left md:text-left`}
                   >
-                    <h3 className="text-2xl font-bold mb-2">{step.title}</h3>
+                    <h3 className="text-xl md:text-2xl font-bold mb-2">{step.title}</h3>
                     <p className="text-gray-600 leading-relaxed text-sm">{step.description}</p>
                   </motion.div>
                 </div>
@@ -114,7 +112,7 @@ export default function CreativeProcess() {
                   initial="hidden"
                   animate={isVisible ? "visible" : "hidden"}
                   transition={{ delay: index * 0.1 + 0.2 }}
-                  className="flex items-start justify-center flex-shrink-0 w-24 pt-4"
+                  className="hidden md:flex items-start justify-center flex-shrink-0 w-24 pt-4"
                 >
                   <div className="relative w-16 h-16 flex items-center justify-center">
                     <motion.div
@@ -136,8 +134,8 @@ export default function CreativeProcess() {
                   </div>
                 </motion.div>
 
-                {/* Empty space on opposite side */}
-                <div className="flex-1" />
+                {/* Empty space on opposite side - hidden on mobile */}
+                <div className="hidden md:flex-1" />
               </motion.div>
             ))}
           </div>
