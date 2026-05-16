@@ -5,6 +5,7 @@ import FeaturedWork from '../components/FeaturedWork'
 import CreativeProcess from '../components/CreativeProcess'
 import Testimonials from '../components/Testimonials'
 import ContactCTA from '../components/ContactCTA'
+import Footer from '../components/Footer'
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       <CreativeProcess />
       <Testimonials />
       <ContactCTA />
+      <Footer />
     </>
   )
 }
