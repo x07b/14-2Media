@@ -10,7 +10,6 @@ export default function Header() {
     { name: 'Work', href: '#work' },
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
-    { name: 'Testimonials', href: '#testimonials' },
   ]
 
   return (

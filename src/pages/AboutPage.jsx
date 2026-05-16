@@ -62,6 +62,45 @@ export default function AboutPage() {
     },
   ]
 
+  const team = [
+    {
+      name: 'Alex Johnson',
+      role: 'Creative Director',
+      bio: 'Visionary storyteller with 10+ years in motion graphics and video production.',
+      expertise: ['Creative Direction', 'Video Production', 'Art Direction'],
+    },
+    {
+      name: 'Maria Rodriguez',
+      role: 'Strategy & Brand Lead',
+      bio: 'Strategic thinker passionate about building authentic brand narratives.',
+      expertise: ['Brand Strategy', 'Positioning', 'Campaign Planning'],
+    },
+    {
+      name: 'James Chen',
+      role: 'Lead Cinematographer',
+      bio: 'Award-winning cinematographer specializing in cinematic visual storytelling.',
+      expertise: ['Cinematography', 'Color Grading', 'Camera Operation'],
+    },
+    {
+      name: 'Sofia Martinez',
+      role: 'Motion Graphics Designer',
+      bio: 'Innovative motion designer creating captivating animated experiences.',
+      expertise: ['Motion Design', 'Animation', 'Visual Effects'],
+    },
+    {
+      name: 'David Park',
+      role: 'Producer & Project Manager',
+      bio: 'Detail-oriented producer ensuring seamless execution across all projects.',
+      expertise: ['Project Management', 'Production', 'Client Relations'],
+    },
+    {
+      name: 'Emma Thompson',
+      role: 'Designer & Art Director',
+      bio: 'Creative designer focused on compelling visual aesthetics and brand identity.',
+      expertise: ['Graphic Design', 'UI/UX', 'Visual Design'],
+    },
+  ]
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -270,6 +309,55 @@ export default function AboutPage() {
               >
                 <p className="text-5xl md:text-6xl font-bold mb-2">{stat.number}</p>
                 <p className="text-gray-400 font-semibold uppercase tracking-wide">{stat.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Our Team Section */}
+      <section className="section-padding bg-white">
+        <div className="container-wide max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">Meet Our Team</h2>
+            <p className="text-xl text-gray-600">The talented minds behind every project</p>
+          </motion.div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            {team.map((member) => (
+              <motion.div
+                key={member.name}
+                variants={itemVariants}
+                className="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-all"
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-black to-gray-800 rounded-full mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                  {member.name.split(' ').map(n => n[0]).join('')}
+                </div>
+                <h3 className="text-xl font-bold mb-1">{member.name}</h3>
+                <p className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">{member.role}</p>
+                <p className="text-gray-700 text-sm mb-4 leading-relaxed">{member.bio}</p>
+                <div className="flex flex-wrap gap-2">
+                  {member.expertise.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 bg-black text-white text-xs font-semibold rounded-full"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             ))}
           </motion.div>
