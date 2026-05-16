@@ -8,38 +8,38 @@ export default function FeaturedWork() {
     {
       title: 'Motion Design Series',
       category: 'Motion Graphics',
-      image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=900&fit=crop',
-      size: 'large',
+      description: 'Stunning animated sequences and visual effects',
+      image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop',
     },
     {
       title: 'Brand Identity Evolution',
       category: 'Branding',
+      description: 'Complete visual identity redesign and brand guidelines',
       image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop',
-      size: 'medium',
     },
     {
       title: 'Product Launch Campaign',
       category: 'Video Production',
+      description: 'Cinematic launch campaign across multiple platforms',
       image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop',
-      size: 'medium',
     },
     {
       title: 'Cinematic Commercial',
       category: 'Cinematography',
+      description: 'High-end commercial production with premium cinematography',
       image: 'https://images.unsplash.com/photo-1533228100845-08145b01de14?w=800&h=600&fit=crop',
-      size: 'medium',
     },
     {
       title: 'Social Media Strategy',
       category: 'Content Strategy',
+      description: 'Strategic content creation and community engagement',
       image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&h=600&fit=crop',
-      size: 'small',
     },
     {
       title: 'Post-Production Excellence',
       category: 'Post-Production',
+      description: 'Color grading, sound design, and final mastering',
       image: 'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=800&h=600&fit=crop',
-      size: 'small',
     },
   ]
 
@@ -79,53 +79,55 @@ export default function FeaturedWork() {
           </p>
         </motion.div>
 
-        {/* Masonry Grid Layout */}
+        {/* Card Showcase Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-max"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {works.map((work, index) => {
-            let colSpan = 'col-span-1'
-            let rowSpan = 'row-span-1'
-            let aspectClass = 'aspect-square'
-
-            if (work.size === 'large') {
-              colSpan = 'md:col-span-2 lg:col-span-2'
-              rowSpan = 'row-span-2'
-              aspectClass = 'aspect-video md:aspect-auto'
-            } else if (work.size === 'medium') {
-              aspectClass = 'aspect-square'
-            } else if (work.size === 'small') {
-              colSpan = 'col-span-1'
-              aspectClass = 'aspect-square'
-            }
-
-            return (
-              <motion.div
-                key={work.title}
-                variants={itemVariants}
-                className={`group cursor-pointer ${colSpan}`}
-              >
-                <div className={`relative overflow-hidden rounded-2xl bg-gray-200 ${aspectClass} shadow-lg group-hover:shadow-2xl group-hover:-translate-y-3 transition-all duration-300`}>
+          {works.map((work) => (
+            <motion.div
+              key={work.title}
+              variants={itemVariants}
+              className="group h-full"
+            >
+              <div className="relative overflow-hidden rounded-2xl h-full bg-white border border-gray-100 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 flex flex-col hover:border-gray-200">
+                {/* Image Container */}
+                <div className="relative w-full h-56 overflow-hidden bg-gray-200">
                   <img
                     src={work.image}
                     alt={work.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
                 </div>
-                <div className={`${work.size === 'large' ? 'mt-6' : 'mt-4'}`}>
-                  <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 font-medium">
-                    {work.category}
-                  </p>
-                  <h3 className={`${work.size === 'large' ? 'text-2xl' : 'text-lg'} font-bold group-hover:text-gray-600 transition-colors`}>
-                    {work.title}
-                  </h3>
+
+                {/* Content Container */}
+                <div className="flex-1 p-6 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-3">
+                      {work.category}
+                    </p>
+                    <h3 className="text-xl font-bold text-black mb-2 group-hover:text-gray-700 transition-colors duration-300">
+                      {work.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed group-hover:text-gray-800 transition-colors duration-300">
+                      {work.description}
+                    </p>
+                  </div>
+
+                  {/* View More Link */}
+                  <div className="mt-4 pt-4 border-t border-gray-100">
+                    <a href="#" className="inline-flex items-center gap-2 text-sm font-semibold text-black group-hover:gap-3 transition-all duration-300">
+                      View Project
+                      <span className="text-lg">→</span>
+                    </a>
+                  </div>
                 </div>
-              </motion.div>
-            )
-          })}
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>
