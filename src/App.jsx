@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import Admin from './pages/Admin'
 import Contact from './pages/Contact'
+import AboutPage from './pages/AboutPage'
 
 function AppContent() {
   const location = useLocation()
@@ -16,6 +17,7 @@ function AppContent() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Admin />} />
         </Routes>

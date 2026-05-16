@@ -10,7 +10,6 @@ export default function Header() {
     { name: 'Work', href: '#work' },
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
-    { name: 'About', href: '#about' },
     { name: 'Testimonials', href: '#testimonials' },
   ]
 
@@ -36,6 +35,9 @@ export default function Header() {
                 {link.name}
               </a>
             ))}
+            <Link to="/about" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              About
+            </Link>
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
@@ -72,6 +74,9 @@ export default function Header() {
                   {link.name}
                 </a>
               ))}
+              <Link to="/about" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                About
+              </Link>
               <Link to="/contact" className="btn-secondary text-sm w-full text-center" onClick={() => setMobileMenuOpen(false)}>
                 Contact Us
               </Link>
