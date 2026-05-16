@@ -16,54 +16,86 @@ export default function About() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.15,
       },
     },
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
-      y: 0,
+      x: 0,
       transition: { duration: 0.6, ease: 'easeOut' },
     },
   }
 
   return (
     <section id="about" className="section-padding canvas" ref={ref}>
-      <div className="container-wide max-w-4xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="container-wide max-w-5xl mx-auto">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            About 14-2 Media
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            We are a creative powerhouse dedicated to transforming brands through compelling visual storytelling and innovative production.
+          </p>
+        </motion.div>
+
+        {/* Timeline/Vertical Layout */}
+        <div className="grid lg:grid-cols-2 gap-12 items-stretch">
+          {/* Left: Description */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="space-y-6"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              About 14-2 Media
-            </h2>
-            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-              We are a creative powerhouse dedicated to transforming brands through compelling visual storytelling and innovative production. With a team of seasoned professionals, we blend art, technology, and strategy to create unforgettable experiences.
-            </p>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              From concept to delivery, we obsess over every detail, ensuring your brand story is told with precision, creativity, and impact. Our mission is simple: to help brands stand out in a crowded digital landscape.
-            </p>
+            <div className="p-8 bg-gray-50 rounded-2xl">
+              <h3 className="text-2xl font-bold mb-4 text-black">Our Mission</h3>
+              <p className="text-gray-700 leading-relaxed">
+                With a team of seasoned professionals, we blend art, technology, and strategy to create unforgettable experiences. From concept to delivery, we obsess over every detail.
+              </p>
+            </div>
+            <div className="p-8 bg-black text-white rounded-2xl">
+              <h3 className="text-2xl font-bold mb-4">Our Promise</h3>
+              <p className="text-gray-100 leading-relaxed">
+                Precision, creativity, and impact. We help brands stand out in a crowded digital landscape with visual stories that resonate and convert.
+              </p>
+            </div>
           </motion.div>
 
+          {/* Right: Stats Timeline */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isVisible ? "visible" : "hidden"}
-            className="grid grid-cols-2 gap-8"
+            className="relative space-y-6"
           >
-            {stats.map((stat) => (
+            {/* Vertical line */}
+            <div className="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-black via-gray-300 to-transparent"></div>
+
+            {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
                 variants={itemVariants}
-                className="p-8 bg-gray-50 rounded-2xl text-center"
+                className="relative pl-20 pt-2"
               >
-                <p className="text-5xl md:text-6xl font-bold mb-3 text-black">{stat.number}</p>
-                <p className="text-gray-600 text-sm font-medium">{stat.label}</p>
+                {/* Timeline dot */}
+                <div className="absolute left-0 top-3 w-12 h-12 bg-yellow-300 rounded-full flex items-center justify-center border-4 border-white shadow-lg">
+                  <span className="text-sm font-bold text-black">{index + 1}</span>
+                </div>
+                {/* Content */}
+                <div className="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                  <p className="text-4xl md:text-5xl font-bold text-black mb-2">{stat.number}</p>
+                  <p className="text-gray-600 font-semibold text-sm uppercase tracking-wide">{stat.label}</p>
+                </div>
               </motion.div>
             ))}
           </motion.div>
