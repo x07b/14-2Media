@@ -23,14 +23,17 @@ export default function AdminLayout({ children, activeTab, onTabChange, onLogout
         <div className="p-6 flex items-center justify-between border-b border-gray-800">
           <AnimatePresence>
             {sidebarOpen && (
-              <motion.h1
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="text-xl font-bold"
+                className="flex items-center gap-2"
               >
-                14-2 Media
-              </motion.h1>
+                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-black">14-2</span>
+                </div>
+                <h1 className="text-xl font-bold">Media</h1>
+              </motion.div>
             )}
           </AnimatePresence>
           <button

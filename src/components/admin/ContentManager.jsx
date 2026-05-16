@@ -29,6 +29,20 @@ export default function ContentManager({ content, onSave }) {
     })
   }
 
+  const handleImageUpload = (section, file) => {
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        handleChange(section, 'image', reader.result)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  const handleRemoveImage = (section) => {
+    handleChange(section, 'image', '')
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
     onSave(formData)
@@ -69,6 +83,41 @@ export default function ContentManager({ content, onSave }) {
                 rows="3"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black"
               />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold mb-2">Hero Image</label>
+              {formData.hero?.image && (
+                <div className="mb-4 relative inline-block">
+                  <img
+                    src={formData.hero.image}
+                    alt="Hero preview"
+                    className="max-w-xs h-auto rounded-lg border border-gray-300"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveImage('hero')}
+                    className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-sm hover:bg-red-600"
+                  >
+                    ×
+                  </button>
+                </div>
+              )}
+              <div className="space-y-3">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload('hero', e.target.files?.[0])}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black"
+                />
+                <p className="text-xs text-gray-500">or paste an image URL below</p>
+                <input
+                  type="url"
+                  value={formData.hero?.image || ''}
+                  onChange={(e) => handleChange('hero', 'image', e.target.value)}
+                  placeholder="https://example.com/image.jpg"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black"
+                />
+              </div>
             </div>
           </div>
         </motion.div>
