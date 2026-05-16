@@ -6,10 +6,7 @@ import { config } from '../config/env'
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Process', href: '#process' },
-  ]
+  const navLinks = []
 
   return (
     <header className="fixed w-full bg-white z-50 border-b border-gray-100">
@@ -27,18 +24,12 @@ export default function Header() {
             <Link to="/" className="text-sm font-medium hover:text-gray-600 transition-colors">
               Home
             </Link>
-            <Link to="/works" className="text-sm font-medium hover:text-gray-600 transition-colors">
+            <Link to="/work" className="text-sm font-medium hover:text-gray-600 transition-colors">
               Work
             </Link>
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium hover:text-gray-600 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+            <Link to="/services" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              Services
+            </Link>
             <Link to="/about" className="text-sm font-medium hover:text-gray-600 transition-colors">
               About
             </Link>
@@ -71,19 +62,12 @@ export default function Header() {
               <Link to="/" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                 Home
               </Link>
-              <Link to="/works" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              <Link to="/work" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                 Work
               </Link>
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-sm font-medium hover:text-gray-600 transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
+              <Link to="/services" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Services
+              </Link>
               <Link to="/about" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                 About
               </Link>
