@@ -6,13 +6,7 @@ import { config } from '../config/env'
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const navLinks = [
-    { name: 'Work', href: '#work' },
-    { name: 'Services', href: '#services' },
-    { name: 'Process', href: '#process' },
-    { name: 'About', href: '#about' },
-    { name: 'Testimonials', href: '#testimonials' },
-  ]
+  const navLinks = []
 
   return (
     <header className="fixed w-full bg-white z-50 border-b border-gray-100">
@@ -27,21 +21,24 @@ export default function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-12">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium hover:text-gray-600 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+            <Link to="/" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              Home
+            </Link>
+            <Link to="/work" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              Work
+            </Link>
+            <Link to="/services" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              Services
+            </Link>
+            <Link to="/about" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              About
+            </Link>
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <a href={`mailto:${config.contactEmail}`} className="btn-secondary text-sm">
+            <Link to="/contact" className="btn-secondary text-sm">
               Contact Us
-            </a>
+            </Link>
           </div>
 
           <button
@@ -62,19 +59,21 @@ export default function Header() {
             className="md:hidden border-t border-gray-100 py-4"
           >
             <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-sm font-medium hover:text-gray-600 transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
-              <a href={`mailto:${config.contactEmail}`} className="btn-secondary text-sm w-full text-center">
+              <Link to="/" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Home
+              </Link>
+              <Link to="/work" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Work
+              </Link>
+              <Link to="/services" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Services
+              </Link>
+              <Link to="/about" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                About
+              </Link>
+              <Link to="/contact" className="btn-secondary text-sm w-full text-center" onClick={() => setMobileMenuOpen(false)}>
                 Contact Us
-              </a>
+              </Link>
             </nav>
           </motion.div>
         )}

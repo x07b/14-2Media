@@ -23,14 +23,17 @@ export default function AdminLayout({ children, activeTab, onTabChange, onLogout
         <div className="p-6 flex items-center justify-between border-b border-gray-800">
           <AnimatePresence>
             {sidebarOpen && (
-              <motion.h1
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="text-xl font-bold"
               >
-                14-2 Media
-              </motion.h1>
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F2f5d317238cc4637b792f179a8d9746b%2F3a6256f92f9748b19dad80223ee8a07d?format=webp&width=200&height=300"
+                  alt="14-2 Media"
+                  className="h-12 object-contain"
+                />
+              </motion.div>
             )}
           </AnimatePresence>
           <button
