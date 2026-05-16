@@ -7,7 +7,6 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navLinks = [
-    { name: 'Work', href: '#work' },
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
   ]
@@ -25,6 +24,12 @@ export default function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-12">
+            <Link to="/" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              Home
+            </Link>
+            <Link to="/works" className="text-sm font-medium hover:text-gray-600 transition-colors">
+              Work
+            </Link>
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -63,6 +68,12 @@ export default function Header() {
             className="md:hidden border-t border-gray-100 py-4"
           >
             <nav className="flex flex-col gap-4">
+              <Link to="/" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Home
+              </Link>
+              <Link to="/works" className="text-sm font-medium hover:text-gray-600 transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Work
+              </Link>
               {navLinks.map((link) => (
                 <a
                   key={link.name}

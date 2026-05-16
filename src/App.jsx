@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import Admin from './pages/Admin'
 import Contact from './pages/Contact'
 import AboutPage from './pages/AboutPage'
+import WorksPage from './pages/WorksPage'
 
 function AppContent() {
   const location = useLocation()
@@ -17,6 +18,7 @@ function AppContent() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/works" element={<WorksPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Admin />} />
