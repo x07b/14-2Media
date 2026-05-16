@@ -57,7 +57,7 @@ export default function CreativeProcess() {
 
   return (
     <section id="process" className="section-padding canvas" ref={ref}>
-      <div className="container-wide max-w-4xl mx-auto">
+      <div className="container-wide max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -72,73 +72,172 @@ export default function CreativeProcess() {
           </p>
         </motion.div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line - hidden on mobile, visible on md+ */}
+        {/* Desktop Timeline */}
+        <div className="hidden md:block relative">
+          {/* Vertical line */}
           <motion.div
             initial={{ height: 0 }}
             animate={isVisible ? { height: '100%' } : { height: 0 }}
             transition={{ duration: 1.2, ease: 'easeOut' }}
-            className="hidden md:block absolute left-1/2 top-0 w-1 bg-gradient-to-b from-black to-gray-200 -translate-x-1/2"
+            className="absolute left-1/2 top-0 w-1 bg-gradient-to-b from-black to-gray-300 -translate-x-1/2"
           />
 
           {/* Steps */}
-          <div className="space-y-8 md:space-y-16">
+          <div className="space-y-0">
             {steps.map((step, index) => (
               <motion.div
                 key={step.number}
                 variants={itemVariants}
                 initial="hidden"
                 animate={isVisible ? "visible" : "hidden"}
-                transition={{ delay: index * 0.1 }}
-                className={`flex flex-col md:flex-row gap-6 md:gap-8 md:gap-12 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+                transition={{ delay: index * 0.08 }}
+                className={`flex gap-12 items-stretch min-h-48`}
               >
-                {/* Content */}
-                <div className="flex-1 md:pt-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                    transition={{ delay: index * 0.1 + 0.3 }}
-                    className={`p-6 rounded-2xl border border-gray-200 hover:border-black hover:shadow-lg transition-all duration-300 text-left md:text-left`}
-                  >
-                    <h3 className="text-xl md:text-2xl font-bold mb-2">{step.title}</h3>
-                    <p className="text-gray-600 leading-relaxed text-sm">{step.description}</p>
-                  </motion.div>
-                </div>
+                {/* Left side - alternating content */}
+                {index % 2 === 0 ? (
+                  <>
+                    <div className="flex-1 flex justify-end pr-12">
+                      <motion.div
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                        transition={{ delay: index * 0.08 + 0.2 }}
+                        className="w-full max-w-sm p-8 rounded-xl bg-white border border-gray-200 hover:border-black hover:shadow-xl transition-all duration-300 flex flex-col justify-center"
+                      >
+                        <div className="flex items-baseline gap-2 mb-3">
+                          <span className="text-sm font-semibold text-gray-500">Step {step.number}</span>
+                        </div>
+                        <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
+                        <p className="text-gray-600 leading-relaxed text-sm">{step.description}</p>
+                      </motion.div>
+                    </div>
 
-                {/* Circle connector */}
-                <motion.div
-                  variants={counterVariants}
-                  initial="hidden"
-                  animate={isVisible ? "visible" : "hidden"}
-                  transition={{ delay: index * 0.1 + 0.2 }}
-                  className="hidden md:flex items-start justify-center flex-shrink-0 w-24 pt-4"
-                >
-                  <div className="relative w-16 h-16 flex items-center justify-center">
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-br from-black to-gray-700 rounded-full"
-                      animate={{
-                        boxShadow: isVisible ? [
-                          '0 0 0 0px rgba(0,0,0,0.3)',
-                          '0 0 0 8px rgba(0,0,0,0.1)',
-                          '0 0 0 0px rgba(0,0,0,0.3)',
-                        ] : '0 0 0 0px rgba(0,0,0,0.3)',
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        delay: index * 0.15,
-                      }}
-                    />
-                    <span className="relative text-white font-bold text-lg z-10">{step.number}</span>
-                  </div>
-                </motion.div>
+                    {/* Center - circle */}
+                    <div className="w-1 relative flex justify-center -ml-0.5">
+                      <motion.div
+                        variants={counterVariants}
+                        initial="hidden"
+                        animate={isVisible ? "visible" : "hidden"}
+                        transition={{ delay: index * 0.08 + 0.1 }}
+                        className="absolute top-8 w-16 h-16 flex items-center justify-center"
+                      >
+                        <div className="relative w-16 h-16 flex items-center justify-center">
+                          <motion.div
+                            className="absolute inset-0 bg-gradient-to-br from-black to-gray-700 rounded-full"
+                            animate={{
+                              boxShadow: isVisible ? [
+                                '0 0 0 0px rgba(0,0,0,0.2)',
+                                '0 0 0 10px rgba(0,0,0,0.08)',
+                                '0 0 0 0px rgba(0,0,0,0.2)',
+                              ] : '0 0 0 0px rgba(0,0,0,0.2)',
+                            }}
+                            transition={{
+                              duration: 2.5,
+                              repeat: Infinity,
+                              delay: index * 0.15,
+                            }}
+                          />
+                          <span className="relative text-white font-bold text-base z-10">{step.number}</span>
+                        </div>
+                      </motion.div>
+                    </div>
 
-                {/* Empty space on opposite side - hidden on mobile */}
-                <div className="hidden md:flex-1" />
+                    {/* Right side - empty */}
+                    <div className="flex-1 pl-12" />
+                  </>
+                ) : (
+                  <>
+                    {/* Left side - empty */}
+                    <div className="flex-1 pr-12" />
+
+                    {/* Center - circle */}
+                    <div className="w-1 relative flex justify-center -ml-0.5">
+                      <motion.div
+                        variants={counterVariants}
+                        initial="hidden"
+                        animate={isVisible ? "visible" : "hidden"}
+                        transition={{ delay: index * 0.08 + 0.1 }}
+                        className="absolute top-8 w-16 h-16 flex items-center justify-center"
+                      >
+                        <div className="relative w-16 h-16 flex items-center justify-center">
+                          <motion.div
+                            className="absolute inset-0 bg-gradient-to-br from-black to-gray-700 rounded-full"
+                            animate={{
+                              boxShadow: isVisible ? [
+                                '0 0 0 0px rgba(0,0,0,0.2)',
+                                '0 0 0 10px rgba(0,0,0,0.08)',
+                                '0 0 0 0px rgba(0,0,0,0.2)',
+                              ] : '0 0 0 0px rgba(0,0,0,0.2)',
+                            }}
+                            transition={{
+                              duration: 2.5,
+                              repeat: Infinity,
+                              delay: index * 0.15,
+                            }}
+                          />
+                          <span className="relative text-white font-bold text-base z-10">{step.number}</span>
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* Right side - content */}
+                    <div className="flex-1 pl-12 flex justify-start">
+                      <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
+                        transition={{ delay: index * 0.08 + 0.2 }}
+                        className="w-full max-w-sm p-8 rounded-xl bg-white border border-gray-200 hover:border-black hover:shadow-xl transition-all duration-300 flex flex-col justify-center"
+                      >
+                        <div className="flex items-baseline gap-2 mb-3">
+                          <span className="text-sm font-semibold text-gray-500">Step {step.number}</span>
+                        </div>
+                        <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
+                        <p className="text-gray-600 leading-relaxed text-sm">{step.description}</p>
+                      </motion.div>
+                    </div>
+                  </>
+                )}
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* Mobile Timeline */}
+        <div className="md:hidden space-y-6">
+          {steps.map((step, index) => (
+            <motion.div
+              key={step.number}
+              variants={itemVariants}
+              initial="hidden"
+              animate={isVisible ? "visible" : "hidden"}
+              transition={{ delay: index * 0.1 }}
+              className="flex gap-4"
+            >
+              {/* Circle */}
+              <motion.div
+                variants={counterVariants}
+                initial="hidden"
+                animate={isVisible ? "visible" : "hidden"}
+                transition={{ delay: index * 0.1 + 0.1 }}
+                className="flex-shrink-0"
+              >
+                <div className="relative w-14 h-14 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-gradient-to-br from-black to-gray-700 rounded-full" />
+                  <span className="relative text-white font-bold text-sm z-10">{step.number}</span>
+                </div>
+              </motion.div>
+
+              {/* Content */}
+              <motion.div
+                initial={{ opacity: 0, x: 10 }}
+                animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }}
+                transition={{ delay: index * 0.1 + 0.2 }}
+                className="flex-1 pt-2 pb-6"
+              >
+                <h3 className="text-lg font-bold mb-2">{step.title}</h3>
+                <p className="text-gray-600 leading-relaxed text-sm">{step.description}</p>
+              </motion.div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
