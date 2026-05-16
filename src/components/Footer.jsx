@@ -19,8 +19,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8 pb-8 border-b border-gray-800">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link to="/" className="text-lg font-bold mb-2 inline-block hover:text-gray-300 transition-colors">
-              {config.siteName}
+            <Link to="/" className="mb-4 inline-block hover:opacity-80 transition-opacity">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F1c1b24277d434648893df62697204a40%2F2471e095efc142248ecba89390a033fe?format=webp&width=800&height=1200"
+                alt="14-2 Media"
+                className="h-8 w-auto"
+              />
             </Link>
             <p className="text-xs text-gray-500">Creative production for brands that move.</p>
           </div>
