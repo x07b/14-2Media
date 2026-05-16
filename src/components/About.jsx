@@ -88,8 +88,8 @@ export default function About() {
                 className="relative pl-20 pt-2"
               >
                 {/* Timeline dot */}
-                <div className="absolute left-0 top-3 w-12 h-12 bg-yellow-300 rounded-full flex items-center justify-center border-4 border-white shadow-lg">
-                  <span className="text-sm font-bold text-black">{index + 1}</span>
+                <div className="absolute left-0 top-3 w-12 h-12 bg-black rounded-full flex items-center justify-center border-4 border-white shadow-lg">
+                  <span className="text-sm font-bold text-white">{index + 1}</span>
                 </div>
                 {/* Content */}
                 <div className="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">

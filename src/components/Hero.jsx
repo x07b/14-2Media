@@ -17,7 +17,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1533228100845-08145b01de14?w=1200&h=800&fit=crop)',
+          backgroundImage: 'url(https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=800&fit=crop)',
         }}
       >
         <div className="absolute inset-0 bg-black/40"></div>
