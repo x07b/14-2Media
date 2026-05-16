@@ -13,29 +13,9 @@ export default function Partnership() {
     },
     {
       name: 'Tounesna',
-      logo: 'https://cdn.builder.io/api/v1/image/assets%2F1c1b24277d434648893df62697204a40%2F710f5089cae54028b99956f85aad0415?format=webp&width=800&height=1200',
+      logo: 'https://cdn.builder.io/api/v1/image/assets%2F1c1b24277d434648893df62697204a40%2F84a64dedbd7c4c2ca95ecd611ac867a6?format=webp&width=800&height=1200',
       category: 'Digital Platform',
       isImage: true,
-    },
-    {
-      name: 'Digital Innovation',
-      logo: '💡',
-      category: 'Technology',
-    },
-    {
-      name: 'Creative Studios',
-      logo: '🎬',
-      category: 'Production',
-    },
-    {
-      name: 'Strategic Partners',
-      logo: '🤝',
-      category: 'Partnerships',
-    },
-    {
-      name: 'Media Solutions',
-      logo: '📡',
-      category: 'Distribution',
     },
   ]
 
@@ -81,7 +61,7 @@ export default function Partnership() {
           variants={containerVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6 mb-20"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-20 max-w-3xl mx-auto"
         >
           {partners.map((partner) => (
             <motion.div
@@ -89,22 +69,22 @@ export default function Partnership() {
               variants={itemVariants}
               className="group"
             >
-              <div className="relative p-6 md:p-8 bg-gray-50 rounded-xl border border-gray-200 hover:border-black hover:shadow-lg hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-center aspect-square cursor-pointer">
+              <div className="relative p-8 md:p-12 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-200 hover:border-black hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 flex flex-col items-center justify-center min-h-64 cursor-pointer">
                 {partner.isImage ? (
                   <img
                     src={partner.logo}
                     alt={partner.name}
-                    className="h-20 md:h-24 object-contain mb-3 group-hover:scale-110 transition-transform duration-300"
+                    className="h-32 md:h-40 object-contain mb-6 group-hover:scale-110 transition-transform duration-300"
                   />
                 ) : (
-                  <div className="text-4xl md:text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-6xl md:text-7xl mb-6 group-hover:scale-110 transition-transform duration-300">
                     {partner.logo}
                   </div>
                 )}
-                <h3 className="text-center text-xs md:text-sm font-bold text-black">
+                <h3 className="text-center text-xl md:text-2xl font-bold text-black mb-2">
                   {partner.name}
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">{partner.category}</p>
+                <p className="text-sm text-gray-600">{partner.category}</p>
               </div>
             </motion.div>
           ))}
