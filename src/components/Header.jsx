@@ -39,9 +39,9 @@ export default function Header() {
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <a href={`mailto:${config.contactEmail}`} className="btn-secondary text-sm">
+            <Link to="/contact" className="btn-secondary text-sm">
               Contact Us
-            </a>
+            </Link>
           </div>
 
           <button
@@ -72,9 +72,9 @@ export default function Header() {
                   {link.name}
                 </a>
               ))}
-              <a href={`mailto:${config.contactEmail}`} className="btn-secondary text-sm w-full text-center">
+              <Link to="/contact" className="btn-secondary text-sm w-full text-center" onClick={() => setMobileMenuOpen(false)}>
                 Contact Us
-              </a>
+              </Link>
             </nav>
           </motion.div>
         )}
