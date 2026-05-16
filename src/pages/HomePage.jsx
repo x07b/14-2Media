@@ -4,6 +4,7 @@ import Services from '../components/Services'
 import FeaturedWork from '../components/FeaturedWork'
 import CreativeProcess from '../components/CreativeProcess'
 import Testimonials from '../components/Testimonials'
+import Partnership from '../components/Partnership'
 import ContactCTA from '../components/ContactCTA'
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Services />
       <FeaturedWork />
       <CreativeProcess />
+      <Partnership />
       <Testimonials />
       <ContactCTA />
     </>
