@@ -6,34 +6,36 @@ export default function Partnership() {
 
   const partners = [
     {
-      name: 'Tech Innovators',
-      logo: '🚀',
+      name: 'Diwan Sport',
+      logo: 'https://cdn.builder.io/api/v1/image/assets%2F1c1b24277d434648893df62697204a40%2Fefdbd3f051d143aa9ecea4f4306998bd?format=webp&width=800&height=1200',
+      category: 'Sports Media',
+      isImage: true,
+    },
+    {
+      name: 'Tounesna',
+      logo: 'https://cdn.builder.io/api/v1/image/assets%2F1c1b24277d434648893df62697204a40%2F710f5089cae54028b99956f85aad0415?format=webp&width=800&height=1200',
+      category: 'Digital Platform',
+      isImage: true,
+    },
+    {
+      name: 'Digital Innovation',
+      logo: '💡',
       category: 'Technology',
     },
     {
-      name: 'Brand Studios',
+      name: 'Creative Studios',
       logo: '🎬',
-      category: 'Creative',
+      category: 'Production',
     },
     {
-      name: 'Digital Solutions',
-      logo: '💡',
-      category: 'Strategy',
+      name: 'Strategic Partners',
+      logo: '🤝',
+      category: 'Partnerships',
     },
     {
-      name: 'Media Network',
+      name: 'Media Solutions',
       logo: '📡',
       category: 'Distribution',
-    },
-    {
-      name: 'Production House',
-      logo: '🎥',
-      category: 'Content',
-    },
-    {
-      name: 'Global Marketing',
-      logo: '🌍',
-      category: 'Marketing',
     },
   ]
 
@@ -88,9 +90,17 @@ export default function Partnership() {
               className="group"
             >
               <div className="relative p-6 md:p-8 bg-gray-50 rounded-xl border border-gray-200 hover:border-black hover:shadow-lg hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-center aspect-square cursor-pointer">
-                <div className="text-4xl md:text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">
-                  {partner.logo}
-                </div>
+                {partner.isImage ? (
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="h-20 md:h-24 object-contain mb-3 group-hover:scale-110 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="text-4xl md:text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">
+                    {partner.logo}
+                  </div>
+                )}
                 <h3 className="text-center text-xs md:text-sm font-bold text-black">
                   {partner.name}
                 </h3>
